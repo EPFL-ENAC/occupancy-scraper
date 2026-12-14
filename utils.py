@@ -221,6 +221,9 @@ def create_courses(db, courses):
     for course in tqdm(courses, total=len(courses)):
         if course.get("code") in db_courses_codes:
             continue
+        if course.get("credits") is None:
+            print("Skipping course", course.get("code"), "(credits not parsed)")
+            continue
         new_course = {
             "code": course.get("code"),
             "name": course.get("name"),
@@ -602,9 +605,10 @@ def create_planned_in(db, courses):
     new_planned_ins = []
     print("Filtering planned_in...")
     for course in tqdm(courses, total=len(courses)):
-        db_course = list(
-            filter(lambda db_course: db_course["code"] == course["code"], db_courses)
-        )[0]
+        db_course = next(
+            filter(lambda db_course: db_course["code"] == course["code"], db_courses),
+            None,
+        )
         if db_course is None:
             continue
 
@@ -622,10 +626,10 @@ def create_planned_in(db, courses):
 
             # Find unit in db
             studyplan_unit = next(
-                filter(lambda unit: unit["name"] == unit_name, db_units)
+                filter(lambda unit: unit["name"] == unit_name, db_units), None
             )
             if studyplan_unit is None:
-                print("Unit not found")
+                print("Unit not found:", unit_name)
                 continue
 
             # Map semester name to semester type

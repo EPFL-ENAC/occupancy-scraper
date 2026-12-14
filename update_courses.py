@@ -134,6 +134,57 @@ def main() -> None:
         type="year",
         available=True,
     )
+
+    # 2026-2027: Jeûne fédéral 21.09.2026, autumn break 19-23.10.2026,
+    # Easter 26.03/29.03.2027 + break until 04.04.2027, Ascension 06.05.2027,
+    # Pentecôte 17.05.2027 (EPFL academic calendar)
+    skip_dates = [
+        datetime(2026, 9, 21),
+        datetime(2026, 10, 19),
+        datetime(2026, 10, 20),
+        datetime(2026, 10, 21),
+        datetime(2026, 10, 22),
+        datetime(2026, 10, 23),
+        datetime(2027, 3, 26),
+        datetime(2027, 3, 29),
+        datetime(2027, 3, 30),
+        datetime(2027, 3, 31),
+        datetime(2027, 4, 1),
+        datetime(2027, 4, 2),
+        datetime(2027, 5, 6),
+        datetime(2027, 5, 17),
+    ]
+
+    # Fall 2026-2027
+    create_new_semester(
+        db,
+        name="Semestre d'automne 2026-2027",
+        start_date=datetime(2026, 9, 7),
+        end_date=datetime(2026, 12, 20),
+        skip_dates=skip_dates,
+        type="fall",
+        available=True,
+    )
+    # Spring 2026-2027
+    create_new_semester(
+        db,
+        name="Semestre de printemps 2026-2027",
+        start_date=datetime(2027, 2, 22),
+        end_date=datetime(2027, 6, 6),
+        skip_dates=skip_dates,
+        type="spring",
+        available=True,
+    )
+    # Year 2026-2027
+    create_new_semester(
+        db,
+        name="2026-2027",
+        start_date=datetime(2026, 9, 7),
+        end_date=datetime(2027, 6, 6),
+        skip_dates=skip_dates,
+        type="year",
+        available=True,
+    )
     # Create units
     logger.info("Creating units...")
     create_units(db, unique_courses)
